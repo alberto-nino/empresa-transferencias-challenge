@@ -49,7 +49,7 @@ Este proyecto implementa 3 endpoints principales:
 
 1. **Clonar el repositorio**
 ```bash
-git clone <tu-repositorio>
+git clone https://github.com/alberto-nino/empresa-transferencias-challenge.git
 cd empresa-transferencias
 ```
 
@@ -162,20 +162,6 @@ curl -X GET http://localhost:8080/api/v1/empresas/transferencias-ultimo-mes
 mvn test
 ```
 
-### Tests específicos
-```bash
-# Solo tests unitarios
-mvn test -Dtest="*Test"
-
-# Solo tests de integracion
-mvn test -Dtest="*IT"
-```
-
-### Coverage
-```bash
-mvn test jacoco:report
-```
-
 ## 🔧 Configuracion
 
 ### Perfiles disponibles
@@ -188,12 +174,6 @@ mvn spring-boot:run
 - Logging detallado
 - Datos de prueba incluidos
 
-#### Producción (MySQL)
-```bash
-mvn spring-boot:run -Dspring.profiles.active=mysql
-```
-- Base de datos MySQL
-- Logging optimizado
 
 ### Variables personalizables
 ```yaml
@@ -213,24 +193,10 @@ challenge:
 ### Error: "Empresa not found"
 **Solución**: Asegurarse de que la empresa exista antes de crear transferencias.
 
-## 📦 Build y Deployment
-
-### Generar JAR ejecutable
-```bash
-mvn clean package -DskipTests
-```
 
 ### Ejecutar JAR
 ```bash
 java -jar target/empresa-transferencias-1.0.0.jar
-```
-
-### Docker (opcional)
-```dockerfile
-FROM openjdk:11-jre-slim
-COPY target/empresa-transferencias-1.0.0.jar app.jar
-EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app.jar"]
 ```
 
 ## 📚 Documentación
@@ -239,7 +205,6 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 - **OpenAPI**: Especificación completa de la API
 - **JavaDoc**: Documentación del código fuente
 - **Tests**: Ejemplos de uso en los tests de integración
-
 
 ---
 ## ✅ Checklist del Challenge

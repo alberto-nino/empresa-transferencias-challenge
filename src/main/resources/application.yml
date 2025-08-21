@@ -70,22 +70,3 @@ logging:
 challenge:
   business:
     last-month-days: 30
-
----
-# Profile for MySQL (production)
-spring:
-  config:
-    activate:
-      on-profile: mysql
-  datasource:
-    url: jdbc:mysql://localhost:3306/empresa_transferencias?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    username: root
-    password: password
-  jpa:
-    database-platform: org.hibernate.dialect.MySQL8Dialect
-    hibernate:
-      ddl-auto: validate
-  h2:
-    console:
-      enabled: false
